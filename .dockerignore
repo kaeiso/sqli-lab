@@ -1,0 +1,55 @@
+# Git
+.git/
+.gitignore
+.github/
+
+# Environment variables
+.env
+.env.*
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# IDEs
+.idea/
+.vscode/
+.zed/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+*.bak
+*.swp
+*~
+
+# Local caches
+/var/cache/
+
+# Documentation
+README.md
+/docs/
+
+# Docker Compose files
+docker-compose*.yml
+docker-compose*.yaml
+
+# Docker configuration
+Dockerfile
+.dockerignore
+
+# Node.js configuration
+package.json
+package-lock.json
+
+# Database
+/database/
+*.sql.gz
+*.sql.zip
+*.dump

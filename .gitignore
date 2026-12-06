@@ -1,0 +1,31 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+*.bak
+
+# IDEs directories
+/.idea/
+/.vscode/
+/.zed/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# DB dumps
+*.sql.gz
+*.sql.zip
+*.dump

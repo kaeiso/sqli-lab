@@ -1,0 +1,23 @@
+{
+    "name": "harkaso/sqli-lab",
+    "description": "An interactive SQL injection learning environment.",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Oussam SALAH",
+            "email": "oussammou3000@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.5",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "vlucas/phpdotenv": "^5.8"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.3",
+        "squizlabs/php_codesniffer": "^4.0"
+    }
+}
