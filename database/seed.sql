@@ -1,3 +1,12 @@
+INSERT INTO vulnerable_users (id, username, email, role, password) VALUES
+    (1, 'admin', 'admin@example.com', 'admin', 'Admin@123!'),
+    (2, 'ahmed', 'ahmed@example.com', 'customer', 'Ahmed@123!'),
+    (3, 'sarah', 'sarah@example.com', 'customer', 'Sarah@123!'),
+    (4, 'yasmine', 'yasmine@example.com', 'customer', 'Yasmine@123!'),
+    (5, 'amine', 'amine@example.com', 'customer', 'Amine@123!'),
+    (6, 'sofiane', 'sofiane@example.com', 'customer', 'Sofiane@123!'),
+    (7, 'ines', 'ines@example.com', 'customer', 'Ines@123!');
+
 INSERT INTO users (id, username, email, role, password_hash) VALUES
     (1, 'admin', 'admin@example.com', 'admin','$argon2id$v=19$m=65536,t=4,p=1$dnNPLkdhV20uUGFPYkUwWA$CWsoF4CbQvSMhFJgAgKRE0KrQ4B/vfw9vBGbFPHWrCE'),
     (2, 'ahmed', 'ahmed@example.com', 'customer', '$argon2id$v=19$m=65536,t=4,p=1$REEwTmNremIvSDZTTVR2MA$lcxlYFP+zPiG470YH4y25878gFIG1oPgGQ/pmAhCDRA'),
