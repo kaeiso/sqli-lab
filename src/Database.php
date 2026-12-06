@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use Dotenv\Dotenv;
+use Dotenv\Repository\RepositoryBuilder;
 
 class Database
 {
@@ -18,7 +19,11 @@ class Database
             return self::$connection;
         }
 
-        $dotenv = Dotenv::createImmutable(dirname(__DIR__));
+        $repository = RepositoryBuilder::createWithDefaultAdapters()
+            ->immutable()
+            ->make();
+
+        $dotenv = Dotenv::create($repository, dirname(__DIR__));
         $dotenv->safeLoad();
 
         $dotenv->required([
@@ -31,11 +36,11 @@ class Database
 
         $dotenv->required('DB_PORT')->isInteger();
 
-        $host = $_ENV['DB_HOST'];
-        $port = $_ENV['DB_PORT'];
-        $dbname = $_ENV['DB_NAME'];
-        $username = $_ENV['DB_USER'];
-        $password = $_ENV['DB_PASSWORD'];
+        $host = $repository->get('DB_HOST');
+        $port = $repository->get('DB_PORT');
+        $dbname = $repository->get('DB_NAME');
+        $username = $repository->get('DB_USER');
+        $password = $repository->get('DB_PASSWORD');
 
         $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
 
