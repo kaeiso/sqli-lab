@@ -3,6 +3,7 @@ name: CI
 on:
     push:
         branches: [main]
+        tags: ['v*']
     pull_request:
 
 permissions:
@@ -96,7 +97,7 @@ jobs:
               run: docker compose --project-name sqli-lab-tests --file compose.yaml --file compose.test.yaml down --volumes --remove-orphans
     publish:
       needs: tests
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
       runs-on: ubuntu-latest
       permissions:
           contents: read
@@ -118,6 +119,8 @@ jobs:
                 images: ghcr.io/${{ github.repository }}
                 tags: |
                     type=raw,value=latest
+                    type=semver,pattern={{version}}
+                    type=semver,pattern={{major}}.{{minor}}
                     type=sha
 
           - uses: docker/build-push-action@v7
