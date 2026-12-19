@@ -1,0 +1,14 @@
+services:
+  gateway:
+    ports: !override
+      - "127.0.0.1:8888:80"
+  db-17:
+    ports:
+      - "127.0.0.1:3307:3306"
+  db-8:
+    ports:
+      - "127.0.0.1:3308:3306"
+
+networks:
+  lab_network:
+    internal: false

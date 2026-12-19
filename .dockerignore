@@ -1,0 +1,72 @@
+# Git
+.git/
+.gitignore
+.github/
+
+# Environment variables
+.env
+.env.*
+
+# Dependencies
+/vendor/
+/node_modules/
+/build/
+/tmp/
+/tests/
+/.phpunit.cache/
+
+# IDEs
+.idea/
+.vscode/
+.zed/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+*.bak
+*.swp
+*~
+
+# Local caches
+/var/cache/
+
+# Documentation
+README.md
+/docs/
+
+# Docker Compose files
+docker-compose*.yml
+docker-compose*.yaml
+compose.yaml
+compose.test.yaml
+
+# Docker configuration
+Dockerfile
+.dockerignore
+
+# Node.js configuration
+package.json
+package-lock.json
+
+# Local development
+.editorconfig
+.htmlvalidate.json
+.prettierignore
+.prettierrc.json
+.stylelintrc.json
+eslint.config.js
+phpcs.xml
+phpstan.neon
+phpunit.xml
+
+# Database
+/database/
+*.sql.gz
+*.sql.zip
+*.dump
