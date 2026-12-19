@@ -120,7 +120,7 @@ async function launchBrowser(executable, profile) {
     const startedAt = Date.now();
     let websocketUrl;
 
-    while (Date.now() - startedAt < 15_000) {
+    while (Date.now() - startedAt < 30_000) {
         try {
             const version = await fetch(endpoint, { signal: AbortSignal.timeout(500) }).then((response) =>
                 response.json(),
