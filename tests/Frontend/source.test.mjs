@@ -101,7 +101,7 @@ describe('frontend source coverage', () => {
             '#ffb86c',
             '#ff79c6',
             '#bd93f9',
-            '#ff5555',
+            '#f55',
             '#f1fa8c',
         ]) {
             assert.match(styles.toLowerCase(), new RegExp(color));

@@ -97,21 +97,24 @@ async function availablePort() {
 async function launchBrowser(executable, profile) {
     const debuggingPort = await availablePort();
     const processHandle = spawn(
-        executable,
-        [
-            '--headless=new',
-            '--guest',
-            '--disable-gpu',
-            '--disable-sync',
-            '--no-first-run',
-            '--no-default-browser-check',
-            `--remote-debugging-port=${debuggingPort}`,
-            '--window-size=1440,1000',
-            `--user-data-dir=${profile}`,
-            'about:blank',
-        ],
-        { stdio: 'ignore' },
-    );
+            executable,
+            [
+                '--headless=new',
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+                '--guest',
+                '--disable-gpu',
+                '--disable-sync',
+                '--no-first-run',
+                '--no-default-browser-check',
+                `--remote-debugging-port=${debuggingPort}`,
+                '--window-size=1440,1000',
+                `--user-data-dir=${profile}`,
+                'about:blank',
+            ],
+            { stdio: 'ignore' },
+        );
 
     const endpoint = `http://127.0.0.1:${debuggingPort}/json/version`;
     const startedAt = Date.now();
