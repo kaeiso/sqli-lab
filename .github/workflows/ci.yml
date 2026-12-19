@@ -1,16 +1,91 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+    push:
+        branches: [main]
+    pull_request:
 
 permissions:
-  contents: read
+    contents: read
 
 jobs:
-  bootstrap:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: docker compose --env-file .env.example config --quiet
+    lint:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - run: docker compose --env-file .env.example config --quiet
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  extensions: pdo_mysql
+                  tools: composer:v2
+                  coverage: none
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: '26'
+                  cache: npm
+
+            - run: composer install --no-interaction --prefer-dist
+
+            - run: npm ci
+
+            - run: vendor/bin/phpstan analyse
+
+            - run: vendor/bin/phpcs
+
+            - run: npx eslint "public/**/*.js"
+
+            - run: npx stylelint "public/**/*.css"
+
+            - run: npx prettier --check "public/**/*.{js,css,html}"
+
+            - run: |
+                  php public/index.php > /tmp/index.html
+                  npx html-validate --config .htmlvalidate.json /tmp/index.html
+
+    tests:
+        needs: lint
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        env:
+            DB_PORT: 3306
+            DB_NAME: sqli-lab
+            DB_USER: labuser
+            DB_PASSWORD: ci-database-password
+            DB_ROOT_PASSWORD: ci-root-password
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  extensions: pdo_mysql
+                  tools: composer:v2
+                  coverage: pcov
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: '26'
+                  cache: npm
+
+            - run: composer install --no-interaction --prefer-dist
+
+            - run: npm ci
+
+            - run: npm run test:backend -- --keep
+
+            - run: composer test:coverage
+
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: php-coverage
+                  path: build/coverage/
+                  if-no-files-found: error
+
+            - if: always()
+              run: docker compose --project-name sqli-lab-tests --file compose.yaml --file compose.test.yaml down --volumes --remove-orphans

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS registration_ids (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY
+) AUTO_INCREMENT = 1000;
+
+INSERT IGNORE INTO registration_ids (id)
+SELECT GREATEST(
+    999,
+    (SELECT COALESCE(MAX(id), 0) FROM users),
+    (SELECT COALESCE(MAX(id), 0) FROM vuln_users)
+);
