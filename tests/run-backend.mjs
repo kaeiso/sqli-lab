@@ -47,7 +47,15 @@ try {
     docker('down', '--volumes', '--remove-orphans');
     docker('up', '--detach', '--build', '--wait');
 
-    run('php', ['vendor/bin/phpunit', '--testsuite', 'integration']);
+    run('php', ['vendor/bin/phpunit', '--testsuite', 'integration'], {
+            env: {
+                ...process.env,
+                DB_HOST: '127.0.0.1',
+                DB_PORT: '3307',
+                AUTH_DB_HOST: '127.0.0.1',
+                AUTH_DB_PORT: '3308',
+            },
+    });
     run(
         process.execPath,
         [
