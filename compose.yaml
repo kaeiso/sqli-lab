@@ -19,6 +19,7 @@ services:
       - access_network
 
   app:
+    image: ghcr.io/kaeiso/sqli-lab:latest
     build:
       context: .
       dockerfile: Dockerfile

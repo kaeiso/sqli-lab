@@ -59,7 +59,7 @@ Each scenario includes:
 | Dependency management | Composer 2; Node.js 26 and npm for test and quality tooling |
 | Testing | PHPUnit, Node.js test runner, browser tests |
 | Code checks | PHPStan, PHP_CodeSniffer (PHPCS), ESLint, Stylelint, Prettier, html-validate |
-| Continuous integration | GitHub Actions |
+| Continuous integration checks and GHCR image publication. | GitHub Actions |
 
 The application uses native PHP and JavaScript without application frameworks.
 
@@ -95,13 +95,13 @@ From the project directory, start the application.
 Windows (PowerShell):
 
 ```powershell
-docker compose up --build -d
+docker compose up -d
 ```
 
 Linux (Bash):
 
 ```bash
-docker compose up --build -d
+docker compose up -d
 ```
 
 Open <http://127.0.0.1:8080>. Use the command corresponding to the intended action:
@@ -110,6 +110,8 @@ Open <http://127.0.0.1:8080>. Use the command corresponding to the intended acti
 |---|---|---|
 | Stop the application | `docker compose down` | `docker compose down` |
 | Remove both database volumes and recreate the initial data on the next start | `docker compose down --volumes` | `docker compose down --volumes` |
+| Pull the latest published application image | docker compose pull | docker compose pull |
+| Rebuild the application image locally from source | docker compose up --build -d | docker compose up --build -d |
 
 If you already created accounts with an earlier version, update the scenario 8 database once before registering another user. This preserves your existing data.
 

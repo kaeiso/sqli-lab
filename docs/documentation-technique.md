@@ -60,14 +60,14 @@ Windows (PowerShell) :
 
 ```powershell
 Copy-Item .env.example .env
-docker compose up --build -d
+docker compose up -d
 ```
 
 Linux (Bash) :
 
 ```bash
 cp .env.example .env
-docker compose up --build -d
+docker compose up -d
 ```
 
 L'interface est disponible sur `http://127.0.0.1:8080`. `DB_*` configure la première base ; `AUTH_DB_*` sélectionne la seconde pour le parcours d'autorisation. La configuration Compose fixe les hôtes internes à `db-17` et `db-8`. Le mot de passe administrateur MySQL est fourni par `DB_ROOT_PASSWORD`.
